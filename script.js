@@ -32,12 +32,20 @@ const translations = {
     "hero.chip2": "Backend",
     "hero.chip3": "Database",
 
+    "term.hint": "พิมพ์ help",
+    "term.placeholder": "พิมพ์ help เพื่อดูคำสั่ง...",
+    "term.whoamiOut": "ซาฮีรัม เจ๊ะหะ · อายุ 21 · นักศึกษา CE",
+    "term.catOut": "frontend · backend · database",
+    "term.statusOut": "● open_to_work — เปิดรับงาน",
+
     "about.tag": "เกี่ยวกับผม",
     "about.title": "เรื่องราวของผม",
     "about.bio":
       "สวัสดีครับ ผม ซาฮีรัม เจ๊ะหะ (ซียัง) อายุ 21 ปี นักศึกษาชั้นปีที่ 3 คณะวิศวกรรมศาสตร์ สาขาวิศวกรรมคอมพิวเตอร์ มหาวิทยาลัยนราธิวาสราชนครินทร์ ผมเริ่มต้นเส้นทางการเขียนโค้ดจากความสนใจในเว็บไซต์ และพัฒนาตัวเองอย่างต่อเนื่องผ่านทั้งงานในห้องเรียนและโปรเจกต์ส่วนตัว ผมให้ความสำคัญกับคุณภาพของโค้ดและประสบการณ์ที่ดีของผู้ใช้",
     "about.fNick": "ชื่อเล่น",
+    "about.fNickValue": "ซียัง (Siiyang)",
     "about.fAge": "อายุ",
+    "about.fAgeValue": "21 ปี",
     "about.fStatus": "สถานะ",
     "about.fStatusValue": "นักศึกษา ปี 3",
     "about.fUni": "มหาวิทยาลัย",
@@ -81,12 +89,18 @@ const translations = {
     "blog.error": "โหลดบทความไม่สำเร็จ ลองรีเฟรชอีกครั้ง",
     "blog.read": "อ่านบทความ",
     "blog.writtenBy": "เขียนโดย",
+    "blog.readTime": "อ่าน ~{n} นาที",
+    "blog.copyLink": "คัดลอกลิงก์บทความ",
+    "blog.linkCopied": "คัดลอกลิงก์บทความแล้ว",
 
     "contact.tag": "ช่องทางการติดต่อ",
     "contact.title": "พูดคุยกับผมได้เลย",
     "contact.sub": "พร้อมรับทุกคำถาม ข้อเสนอ หรือโอกาสทางงาน — ติดต่อผมได้ทุกช่องทาง",
     "contact.phone": "เบอร์โทรศัพท์",
-    "contact.email": "อีเมล"
+    "contact.email": "อีเมล",
+    "contact.copyLabel": "คัดลอก",
+    "toast.copied": "คัดลอกแล้ว: {v}",
+    "toast.copyError": "คัดลอกไม่สำเร็จ กรุณาลองใหม่"
   },
 
   en: {
@@ -111,12 +125,20 @@ const translations = {
     "hero.chip2": "Backend",
     "hero.chip3": "Database",
 
+    "term.hint": "type help",
+    "term.placeholder": "Type help for commands...",
+    "term.whoamiOut": "Sahiram Jehha · 21 y/o · CE Student",
+    "term.catOut": "frontend · backend · database",
+    "term.statusOut": "● open_to_work — available",
+
     "about.tag": "About me",
     "about.title": "My story",
     "about.bio":
       "Hi, I'm Sahiram Jehha (Siiyang), 21 years old. I'm a third-year Computer Engineering student at Princess of Naradhiwas University. My coding journey started from curiosity about websites, and I've been growing steadily through both coursework and personal projects. I care about clean code and great user experience.",
     "about.fNick": "Nickname",
+    "about.fNickValue": "Siiyang",
     "about.fAge": "Age",
+    "about.fAgeValue": "21 years old",
     "about.fStatus": "Status",
     "about.fStatusValue": "Student, Year 3",
     "about.fUni": "University",
@@ -160,12 +182,18 @@ const translations = {
     "blog.error": "Couldn't load posts. Please refresh.",
     "blog.read": "Read post",
     "blog.writtenBy": "Written by",
+    "blog.readTime": "~{n} min read",
+    "blog.copyLink": "Copy article link",
+    "blog.linkCopied": "Article link copied",
 
     "contact.tag": "Contact",
     "contact.title": "Let's talk",
     "contact.sub": "Open to questions, offers or opportunities — reach me on any channel",
     "contact.phone": "Phone",
-    "contact.email": "Email"
+    "contact.email": "Email",
+    "contact.copyLabel": "Copy",
+    "toast.copied": "Copied: {v}",
+    "toast.copyError": "Couldn't copy. Please try again."
   }
 };
 
@@ -197,12 +225,24 @@ function applyLang(nextLang) {
     const key = el.dataset.i18n;
     if (t[key] !== undefined) el.textContent = t[key];
   });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    const key = el.dataset.i18nPlaceholder;
+    if (t[key] !== undefined) el.placeholder = t[key];
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    const key = el.dataset.i18nAria;
+    if (t[key] !== undefined) {
+      el.setAttribute("aria-label", t[key]);
+      if (el.hasAttribute("title")) el.setAttribute("title", t[key]);
+    }
+  });
 
   const next = lang === "th" ? "EN" : "ไทย";
   langBtn.textContent = next;
   langBtn.setAttribute("aria-label", lang === "th" ? "Switch to English" : "สลับเป็นภาษาไทย");
 
   startTyping();
+  window.dispatchEvent(new CustomEvent("langchange", { detail: { lang } }));
 }
 
 langBtn.addEventListener("click", () => applyLang(lang === "th" ? "en" : "th"));
@@ -297,7 +337,7 @@ backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smo
 const finePointer = window.matchMedia("(pointer: fine)").matches;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hero = $(".hero");
-const avatarWrap = $(".avatar-wrap");
+const heroTerminal = $(".hero-terminal");
 
 if (finePointer && !reduceMotion) {
   document.querySelectorAll(".magnetic").forEach((el) => {
@@ -312,28 +352,224 @@ if (finePointer && !reduceMotion) {
     });
   });
 
-  let parallaxActive = window.innerWidth > 980;
-  let raf = null;
+  if (hero && heroTerminal) {
+    let parallaxActive = window.innerWidth > 980;
+    let raf = null;
 
-  hero.addEventListener("mousemove", (e) => {
-    if (!parallaxActive || raf) return;
-    raf = requestAnimationFrame(() => {
-      const r = hero.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      avatarWrap.style.transform = `translate(${x * 16}px, ${y * 13}px)`;
-      raf = null;
+    hero.addEventListener("mousemove", (e) => {
+      if (!parallaxActive || raf) return;
+      raf = requestAnimationFrame(() => {
+        const r = hero.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        heroTerminal.style.transform = `translate(${x * 12}px, ${y * 10}px)`;
+        raf = null;
+      });
+    });
+    hero.addEventListener("mouseleave", () => {
+      heroTerminal.style.transform = "";
+    });
+
+    window.addEventListener("resize", () => {
+      parallaxActive = window.innerWidth > 980;
+      if (!parallaxActive) heroTerminal.style.transform = "";
+    });
+  }
+}
+
+/* ---------------- Toast & clipboard utility ---------------- */
+
+const toastEl = $("#toast");
+let toastTimer = null;
+
+function showToast(msg) {
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  const ok = document.execCommand("copy");
+  ta.remove();
+  if (!ok) throw new Error("Copy failed");
+}
+
+window.showToast = showToast;
+window.copyText = copyText;
+
+document.querySelectorAll(".copy-btn[data-copy]").forEach((btn) => {
+  let resetTimer = null;
+  btn.addEventListener("click", async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const val = btn.dataset.copy;
+    const t = translations[lang] || translations.th;
+    try {
+      await copyText(val);
+      btn.classList.add("copied");
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => btn.classList.remove("copied"), 1800);
+      showToast(t["toast.copied"].replace("{v}", val));
+    } catch {
+      showToast(t["toast.copyError"]);
+    }
+  });
+});
+
+/* ---------------- Interactive Hero Terminal ---------------- */
+
+(() => {
+  const termWindow = $("#termWindow");
+  const termBody = $("#termBody");
+  const termHistory = $("#termHistory");
+  const termForm = $("#termForm");
+  const termInput = $("#termInput");
+  if (!termWindow || !termBody || !termHistory || !termForm || !termInput) return;
+
+  const cmdLog = [];
+  let logCursor = 0;
+
+  const appendLine = (text, cls = "term-out") => {
+    const p = document.createElement("p");
+    p.className = cls;
+    p.textContent = text;
+    termHistory.appendChild(p);
+  };
+
+  const appendLinkLine = (prefix, label, href, external = false) => {
+    const p = document.createElement("p");
+    p.className = "term-out";
+    if (prefix) p.appendChild(document.createTextNode(prefix + " "));
+    const a = document.createElement("a");
+    a.className = "term-cmd-link";
+    a.href = href;
+    a.textContent = label;
+    if (external) {
+      a.target = "_blank";
+      a.rel = "noopener";
+    }
+    p.appendChild(a);
+    termHistory.appendChild(p);
+  };
+
+  const runCommand = (raw) => {
+    const cmd = raw.trim();
+    if (!cmd) return;
+    cmdLog.push(cmd);
+    logCursor = cmdLog.length;
+
+    const lower = cmd.toLowerCase();
+    const isEn = lang === "en";
+
+    if (lower === "clear" || lower === "cls") {
+      termHistory.innerHTML = "";
+      return;
+    }
+
+    const echo = document.createElement("p");
+    echo.className = "term-line";
+    const promptSpan = document.createElement("span");
+    promptSpan.className = "prompt";
+    promptSpan.textContent = "$";
+    echo.appendChild(promptSpan);
+    echo.appendChild(document.createTextNode(cmd));
+    termHistory.appendChild(echo);
+
+    switch (lower) {
+      case "help":
+        appendLine(
+          isEn
+            ? "commands: whoami · skills · projects · contact · cv · theme · lang · clear"
+            : "คำสั่งที่ใช้ได้: whoami · skills · projects · contact · cv · theme · lang · clear"
+        );
+        break;
+      case "whoami":
+        appendLine(
+          isEn
+            ? "Sahiram Jehha (Siiyang) · 21 y/o · Year 3 CE @ PNU"
+            : "ซาฮีรัม เจ๊ะหะ (ซียัง) · อายุ 21 ปี · วิศวกรรมคอมพิวเตอร์ ปี 3 มนร."
+        );
+        break;
+      case "skills":
+        appendLine("Frontend: HTML, CSS, JavaScript");
+        appendLine("Backend: Node.js, Next.js, Python, SQL");
+        appendLine("Database: MySQL, Supabase, PostgreSQL, MongoDB");
+        break;
+      case "projects":
+        appendLine("1. Jehha Sneaker  2. To-Do List  3. Windows HUP");
+        appendLine("4. Baan Waenta    5. FN Fashion (Client)  6. AI Life Buddy (Client)");
+        appendLinkLine(isEn ? "Jump to" : "ไปที่ส่วนผลงาน:", "#projects", "#projects");
+        break;
+      case "contact":
+        appendLine("Tel: 098-968-7435 · LINE: yangxd_exe");
+        appendLine("Email: sahiramm12345@gmail.com");
+        appendLinkLine(isEn ? "Jump to" : "ไปที่ช่องทางติดต่อ:", "#contact", "#contact");
+        break;
+      case "cv":
+        appendLinkLine(isEn ? "Open resume:" : "เปิดหน้า CV:", "cv.html", "cv.html");
+        window.location.href = "cv.html";
+        break;
+      case "theme":
+        applyTheme(theme === "light" ? "dark" : "light");
+        appendLine(isEn ? `Switched to ${theme} mode` : `สลับเป็นโหมด${theme === "dark" ? "มืด" : "สว่าง"}แล้ว`, "term-out term-ok");
+        break;
+      case "lang":
+        applyLang(lang === "th" ? "en" : "th");
+        appendLine(lang === "en" ? "Switched language to English" : "สลับเป็นภาษาไทยแล้ว", "term-out term-ok");
+        break;
+      default:
+        appendLine(
+          isEn ? `command not found: ${cmd} (try 'help')` : `ไม่พบคำสั่ง: ${cmd} (ลองพิมพ์ help)`,
+          "term-out term-err"
+        );
+    }
+
+    termBody.scrollTop = termBody.scrollHeight;
+  };
+
+  termForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    runCommand(termInput.value);
+    termInput.value = "";
+  });
+
+  termInput.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowUp") {
+      if (!cmdLog.length) return;
+      e.preventDefault();
+      logCursor = Math.max(0, logCursor - 1);
+      termInput.value = cmdLog[logCursor] || "";
+    } else if (e.key === "ArrowDown") {
+      if (!cmdLog.length) return;
+      e.preventDefault();
+      logCursor = Math.min(cmdLog.length, logCursor + 1);
+      termInput.value = cmdLog[logCursor] || "";
+    }
+  });
+
+  termBody.addEventListener("click", (e) => {
+    if (!e.target.closest("a")) termInput.focus();
+  });
+
+  termWindow.querySelectorAll(".term-chip[data-cmd]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      runCommand(chip.dataset.cmd);
+      termInput.focus({ preventScroll: true });
     });
   });
-  hero.addEventListener("mouseleave", () => {
-    avatarWrap.style.transform = "";
-  });
-
-  window.addEventListener("resize", () => {
-    parallaxActive = window.innerWidth > 980;
-    if (!parallaxActive) avatarWrap.style.transform = "";
-  });
-}
+})();
 
 /* ---------------- Reveal on scroll ---------------- */
 

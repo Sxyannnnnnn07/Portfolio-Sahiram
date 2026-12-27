@@ -13,6 +13,7 @@
   const readerContent = document.getElementById("readerContent");
   const readerMeta = document.getElementById("readerMeta");
   const readerCloseBtn = document.getElementById("readerClose");
+  const readerShareBtn = document.getElementById("readerShare");
 
   if (!grid || !reader) return;
 
@@ -20,6 +21,7 @@
   const t = () => translations[langNow()] || translations.th;
 
   let posts = [];
+  let loaded = false;
   let openIndex = -1;
   let lastFocus = null;
 
@@ -30,6 +32,23 @@
     if (isNaN(d)) return iso || "";
     const loc = langNow() === "en" ? "en-US" : "th-TH";
     return d.toLocaleDateString(loc, { year: "numeric", month: "short", day: "numeric" });
+  };
+
+  const estimateReadTime = (md) => {
+    const plain = String(md || "")
+      .replace(/```[\s\S]*?```/g, " ")
+      .replace(/[#>*_`[\]()!-]/g, " ")
+      .trim();
+    if (!plain) return 1;
+    const thaiChars = (plain.match(/[\u0E00-\u0E7F]/g) || []).length;
+    const latinWords = (plain.replace(/[\u0E00-\u0E7F]/g, " ").match(/[A-Za-z0-9]+/g) || []).length;
+    const mins = Math.round(thaiChars / 500 + latinWords / 200);
+    return Math.max(1, mins);
+  };
+
+  const fmtReadTime = (md) => {
+    const tpl = t()["blog.readTime"] || "~{n} min";
+    return tpl.replace("{n}", String(estimateReadTime(md)));
   };
 
   const esc = (s) =>
@@ -68,6 +87,7 @@
       const data = await res.json();
       posts = Array.isArray(data.posts) ? data.posts : [];
       posts.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+      loaded = true;
       renderGrid();
       handleHash();
     } catch (err) {
@@ -79,19 +99,19 @@
     }
   }
 
-  function renderGrid() {
+  function renderGrid(skipReveal = false) {
     if (!posts.length) {
       grid.innerHTML = `<p class="blog-status">${esc(t()["blog.empty"])}</p>`;
       return;
     }
     grid.innerHTML = "";
-    statusEl.remove();
+    if (statusEl && statusEl.parentNode) statusEl.remove();
 
     posts.forEach((post, i) => {
       const tags = Array.isArray(post.tags) ? post.tags : [];
 
       const card = document.createElement("article");
-      card.className = "blog-card reveal";
+      card.className = skipReveal ? "blog-card reveal visible" : "blog-card reveal";
       card.setAttribute("role", "button");
       card.setAttribute("tabindex", "0");
       card.setAttribute("aria-label", `${post.title} — ${fmtDate(post.date)}`);
@@ -100,6 +120,7 @@
       card.innerHTML = `
         <div class="blog-card-top">
           <span class="blog-num">${String(i + 1).padStart(2, "0")}</span>
+          <span class="blog-read-time">· ${esc(fmtReadTime(post.body))}</span>
           <span class="blog-date">${esc(fmtDate(post.date))}</span>
         </div>
         <h3 class="blog-title">${esc(post.title)}</h3>
@@ -121,18 +142,20 @@
       grid.appendChild(card);
     });
 
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting) {
-            en.target.classList.add("visible");
-            obs.unobserve(en.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
-    grid.querySelectorAll(".blog-card").forEach((c) => obs.observe(c));
+    if (!skipReveal) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add("visible");
+              obs.unobserve(en.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      );
+      grid.querySelectorAll(".blog-card").forEach((c) => obs.observe(c));
+    }
   }
 
   /* ---------------- Modal reader ---------------- */
@@ -143,7 +166,7 @@
     openIndex = i;
 
     readerContent.innerHTML = `<p class="reader-loading">${esc(t()["blog.loading"])}</p>`;
-    readerMeta.textContent = `${fmtDate(post.date)} · ${t()["blog.writtenBy"]} SY_`;
+    readerMeta.textContent = `${fmtDate(post.date)} · ${fmtReadTime(post.body)} · ${t()["blog.writtenBy"]} SY_`;
     showReader();
 
     const html = await renderMarkdown(post.body);
@@ -181,6 +204,36 @@
   /* ---------------- Events ---------------- */
 
   document.querySelectorAll("[data-reader-close]").forEach((el) => el.addEventListener("click", closeReader));
+
+  if (readerShareBtn) {
+    readerShareBtn.addEventListener("click", async () => {
+      if (openIndex < 0) return;
+      const url = `${location.origin}${location.pathname}${location.search}#blog-${openIndex}`;
+      try {
+        if (typeof window.copyText === "function") {
+          await window.copyText(url);
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(url);
+        }
+        if (typeof window.showToast === "function") {
+          window.showToast(t()["blog.linkCopied"]);
+        }
+      } catch {
+        if (typeof window.showToast === "function") {
+          window.showToast(t()["toast.copyError"]);
+        }
+      }
+    });
+  }
+
+  window.addEventListener("langchange", () => {
+    if (!loaded) return;
+    renderGrid(true);
+    if (openIndex >= 0 && posts[openIndex]) {
+      const p = posts[openIndex];
+      readerMeta.textContent = `${fmtDate(p.date)} · ${fmtReadTime(p.body)} · ${t()["blog.writtenBy"]} SY_`;
+    }
+  });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && reader.classList.contains("open")) closeReader();

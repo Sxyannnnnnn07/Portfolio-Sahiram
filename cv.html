@@ -4,29 +4,42 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CV — ซาฮีรัม เจ๊ะหะ</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2314142a'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial, sans-serif' font-weight='bold' fill='%234f46e5' text-anchor='middle'%3ESY%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a0a0d'/%3E%3Ctext x='50' y='66' font-size='42' font-family='Arial, sans-serif' font-weight='bold' fill='%23c9f24a' text-anchor='middle'%3ESY%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ink: #141a2a;
-      --muted: #5a6478;
-      --line: #e3e6f0;
-      --brand: #4f46e5;
-      --brand-2: #7c3aed;
-      --brand-soft: #eef0fb;
-      --cyan: #0891b2;
+      --page-bg: #0a0a0d;
+      --paper: #ffffff;
+      --ink: #121318;
+      --muted: #555866;
+      --line: #e4e6ed;
+      --surface-soft: #f5f6f9;
+      --dark: #0e0e12;
+      --dark-2: #16161d;
+      --dark-border: #262632;
+      --accent: #c9f24a;
+      --accent-2: #22d3ee;
+      --brand: #4d7c0f;
+      --brand-soft: #f2f9e2;
+      --brand-border: #d5eb9b;
     }
 
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      font-family: "Noto Sans Thai", "Sora", sans-serif;
-      background: linear-gradient(180deg, #eef1f9, #f7f5ff);
+      font-family: "Noto Sans Thai", "Space Grotesk", sans-serif;
+      background-color: var(--page-bg);
+      background-image:
+        radial-gradient(640px 360px at 15% -5%, rgba(201, 242, 74, 0.08), transparent 65%),
+        radial-gradient(560px 340px at 90% 10%, rgba(34, 211, 238, 0.07), transparent 65%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
       color: var(--ink);
-      line-height: 1.7;
-      padding: 32px 16px;
+      line-height: 1.68;
+      padding: 32px 16px 48px;
       min-height: 100vh;
     }
 
@@ -36,64 +49,77 @@
       margin: 0 auto 22px;
       display: flex;
       justify-content: center;
-      gap: 12px;
+      align-items: center;
+      gap: 10px;
       flex-wrap: wrap;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 11px 22px;
-      border-radius: 12px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-family: "Space Grotesk", "Noto Sans Thai", sans-serif;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       text-decoration: none;
       cursor: pointer;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, color 0.22s ease;
     }
-    .btn svg { width: 16px; height: 16px; }
+    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
     .btn:hover { transform: translateY(-2px); }
     .btn-print {
-      background: linear-gradient(120deg, var(--brand), var(--brand-2));
-      color: #fff;
-      border: none;
-      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.35);
+      background: var(--accent);
+      color: var(--dark);
+      border: 1px solid var(--accent);
+      box-shadow: 0 8px 22px rgba(201, 242, 74, 0.22);
     }
-    .btn-print:hover { box-shadow: 0 12px 28px rgba(79, 70, 229, 0.45); }
-    .btn-back {
-      background: #fff;
-      color: var(--ink);
-      border: 1px solid var(--line);
-      box-shadow: 0 4px 14px rgba(20, 26, 42, 0.06);
+    .btn-print:hover { box-shadow: 0 12px 28px rgba(201, 242, 74, 0.34); }
+    .btn-lang, .btn-back {
+      background: #131318;
+      color: #e8e8ee;
+      border: 1px solid var(--dark-border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     }
-    .btn-back:hover { box-shadow: 0 8px 20px rgba(20, 26, 42, 0.1); }
+    .btn-lang {
+      font-family: "Space Mono", "Noto Sans Thai", monospace;
+      font-size: 0.84rem;
+      min-width: 68px;
+      justify-content: center;
+    }
+    .btn-lang:hover, .btn-back:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
 
     /* ---------- CV card ---------- */
     .cv {
       max-width: 860px;
       margin: 0 auto;
-      background: #fff;
-      border-radius: 20px;
-      box-shadow: 0 30px 70px rgba(12, 18, 32, 0.16);
+      background: var(--paper);
+      border: 1px solid var(--dark-border);
+      border-radius: 18px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
       overflow: hidden;
-      animation: rise 0.5s ease both;
+      animation: rise 0.45s ease both;
       print-color-adjust: exact;
       -webkit-print-color-adjust: exact;
     }
     @keyframes rise {
-      from { opacity: 0; transform: translateY(16px); }
+      from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: none; }
     }
 
     /* ---------- Header ---------- */
     .cv-head {
       position: relative;
-      padding: 40px 48px 34px;
+      padding: 36px 44px 32px;
       background:
-        radial-gradient(560px 240px at 85% -10%, rgba(124, 58, 237, 0.5), transparent 62%),
-        radial-gradient(420px 230px at -5% 115%, rgba(8, 145, 178, 0.4), transparent 60%),
-        linear-gradient(120deg, #1e1b4b, #3730a3 45%, #5b21b6);
-      color: #fff;
+        radial-gradient(520px 240px at 88% -15%, rgba(201, 242, 74, 0.16), transparent 64%),
+        radial-gradient(400px 220px at -5% 115%, rgba(34, 211, 238, 0.13), transparent 62%),
+        var(--dark);
+      color: #f0f0f5;
+      border-bottom: 3px solid var(--accent);
       overflow: hidden;
     }
     .cv-head::before {
@@ -101,23 +127,23 @@
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-      background-size: 30px 30px;
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
       pointer-events: none;
     }
     .cv-head::after {
-      content: "CV";
+      content: "SY_";
       position: absolute;
-      right: -14px;
-      bottom: -34px;
-      font-family: "Sora", sans-serif;
-      font-size: 10rem;
-      font-weight: 800;
+      right: 12px;
+      bottom: -26px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 8.5rem;
+      font-weight: 700;
       line-height: 1;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.04em;
       color: transparent;
-      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.14);
+      -webkit-text-stroke: 1.5px rgba(201, 242, 74, 0.13);
       pointer-events: none;
       user-select: none;
     }
@@ -125,112 +151,122 @@
 
     .cv-head-inner { display: flex; align-items: center; gap: 22px; }
     .cv-avatar {
-      width: 84px; height: 84px;
-      border-radius: 24px;
+      width: 78px; height: 78px;
+      border-radius: 16px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: "Sora", sans-serif;
-      font-size: 1.7rem;
-      font-weight: 800;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
       letter-spacing: -0.02em;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.06));
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      color: var(--accent);
+      background: var(--dark-2);
+      border: 1.5px solid rgba(201, 242, 74, 0.4);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), inset 0 0 18px rgba(201, 242, 74, 0.08);
     }
     .cv-name {
-      font-family: "Sora", "Noto Sans Thai", sans-serif;
-      font-size: 2.2rem;
-      font-weight: 800;
+      font-family: "Space Grotesk", "Noto Sans Thai", sans-serif;
+      font-size: 2.1rem;
+      font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.2;
+      color: #ffffff;
     }
-    .cv-nick { font-weight: 500; opacity: 0.85; font-size: 1rem; margin-top: 2px; }
+    .cv-nick {
+      font-family: "Space Mono", "Noto Sans Thai", monospace;
+      font-weight: 400;
+      color: #9e9eae;
+      font-size: 0.9rem;
+      margin-top: 3px;
+    }
     .cv-role {
       display: inline-flex;
-      margin-top: 14px;
-      padding: 7px 16px;
-      border-radius: 100px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      font-size: 0.88rem;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(201, 242, 74, 0.11);
+      border: 1px solid rgba(201, 242, 74, 0.34);
+      color: var(--accent);
+      font-family: "Space Grotesk", "Noto Sans Thai", sans-serif;
+      font-size: 0.84rem;
       font-weight: 600;
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
     }
 
     .cv-contact {
-      margin-top: 24px;
+      margin-top: 22px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
     .c-item {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 15px;
-      border-radius: 100px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      font-size: 0.84rem;
-      color: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      transition: background 0.2s ease, transform 0.2s ease;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: "Space Mono", "Noto Sans Thai", monospace;
+      font-size: 0.78rem;
+      color: #e4e4ec;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
-    .c-item:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-2px); }
-    .c-item svg { width: 15px; height: 15px; flex-shrink: 0; opacity: 0.92; }
+    .c-item:hover {
+      background: rgba(201, 242, 74, 0.1);
+      border-color: rgba(201, 242, 74, 0.45);
+      color: var(--accent);
+    }
+    .c-item svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--accent); }
     .c-item a { color: inherit; text-decoration: none; }
     .c-item a:hover { text-decoration: underline; }
 
     /* ---------- Body ---------- */
-    .cv-body { padding: 38px 48px 44px; }
-    .cv-section { margin-bottom: 30px; }
-    .cv-section:last-child { margin-bottom: 0; }
+    .cv-body { padding: 34px 44px 40px; }
+    .cv-section { margin-bottom: 26px; }
+    .cv-section:last-of-type { margin-bottom: 0; }
 
     .cv-h {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-family: "Sora", "Noto Sans Thai", sans-serif;
-      font-size: 1.02rem;
+      gap: 11px;
+      font-family: "Space Grotesk", "Noto Sans Thai", sans-serif;
+      font-size: 1rem;
       font-weight: 700;
       letter-spacing: 0.01em;
-      margin-bottom: 16px;
-      color: var(--brand);
+      margin-bottom: 14px;
+      color: var(--ink);
     }
     .h-icon {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 34px; height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--brand), var(--brand-2));
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      background: var(--dark);
+      color: var(--accent);
       flex-shrink: 0;
     }
-    .h-icon svg { width: 17px; height: 17px; }
+    .h-icon svg { width: 15px; height: 15px; }
     .cv-h::after {
       content: "";
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, rgba(79, 70, 229, 0.5), transparent);
+      background: linear-gradient(90deg, var(--line), transparent);
     }
 
     .cv-p {
       color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.85;
-      padding: 18px 22px;
-      background: linear-gradient(180deg, #f7f8fd, #f2f4fb);
+      font-size: 0.92rem;
+      line-height: 1.8;
+      padding: 15px 20px;
+      background: var(--surface-soft);
       border: 1px solid var(--line);
       border-left: 4px solid var(--brand);
-      border-radius: 0 14px 14px 0;
+      border-radius: 0 12px 12px 0;
     }
 
     /* Education */
@@ -238,237 +274,327 @@
       display: flex;
       align-items: center;
       gap: 16px;
-      padding: 18px 20px;
+      padding: 16px 18px;
       border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 12px;
       background: #fff;
-      box-shadow: 0 4px 18px rgba(20, 26, 42, 0.05);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease;
     }
-    .edu-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--brand);
-      box-shadow: 0 12px 30px rgba(79, 70, 229, 0.14);
-    }
+    .edu-card:hover { transform: translateY(-2px); border-color: var(--brand); }
     .edu-icon {
-      width: 52px; height: 52px;
-      border-radius: 14px;
+      width: 46px; height: 46px;
+      border-radius: 11px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
       color: var(--brand);
     }
-    .edu-icon svg { width: 24px; height: 24px; }
+    .edu-icon svg { width: 22px; height: 22px; }
     .edu-info { flex: 1; min-width: 0; }
-    .edu-name { font-weight: 700; font-size: 0.98rem; }
-    .edu-meta { color: var(--muted); font-size: 0.86rem; }
+    .edu-name { font-weight: 700; font-size: 0.96rem; color: var(--ink); }
+    .edu-meta { color: var(--muted); font-size: 0.85rem; }
     .edu-year {
       flex-shrink: 0;
-      padding: 6px 14px;
-      border-radius: 100px;
-      background: linear-gradient(120deg, var(--brand), var(--brand-2));
-      color: #fff;
-      font-family: "Sora", "Noto Sans Thai", sans-serif;
-      font-size: 0.76rem;
-      font-weight: 600;
-      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.28);
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--dark);
+      color: var(--accent);
+      font-family: "Space Mono", "Noto Sans Thai", monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
     }
 
     /* Skills */
-    .skill-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .skill-group {
-      padding: 18px 16px;
+      padding: 16px;
       border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 12px;
       background: #fff;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease;
     }
-    .skill-group:hover {
-      transform: translateY(-3px);
-      border-color: rgba(79, 70, 229, 0.5);
-      box-shadow: 0 10px 26px rgba(79, 70, 229, 0.12);
-    }
+    .skill-group:hover { transform: translateY(-2px); border-color: var(--brand); }
     .skill-group h4 {
       display: flex;
       align-items: center;
       gap: 8px;
+      font-family: "Space Grotesk", "Noto Sans Thai", sans-serif;
       font-size: 0.88rem;
-      margin-bottom: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
       color: var(--ink);
     }
-    .skill-group h4 svg { width: 17px; height: 17px; color: var(--brand); flex-shrink: 0; }
-    .skill-group ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .skill-group h4 svg { width: 16px; height: 16px; color: var(--brand); flex-shrink: 0; }
+    .skill-group ul { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; }
     .skill-group li {
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: #f4f5fa;
-      border: 1px solid transparent;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: #3d4457;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-    }
-    .skill-group li:hover {
-      background: var(--brand-soft);
-      color: var(--brand);
-      border-color: rgba(79, 70, 229, 0.3);
-      transform: translateX(3px);
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      font-family: "Space Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--ink);
     }
 
     /* Projects */
+    .proj-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
     .proj-item {
       position: relative;
       display: flex;
-      gap: 16px;
-      padding: 18px 20px;
+      gap: 14px;
+      padding: 15px 18px;
       border: 1px solid var(--line);
-      border-radius: 14px;
-      margin-bottom: 12px;
+      border-radius: 12px;
       background: #fff;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease;
     }
-    .proj-item::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 22px; right: 22px;
-      height: 3px;
-      border-radius: 0 0 4px 4px;
-      background: linear-gradient(90deg, var(--brand), var(--cyan));
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.35s ease;
-    }
-    .proj-item:hover {
-      transform: translateY(-3px);
-      border-color: rgba(79, 70, 229, 0.5);
-      box-shadow: 0 10px 26px rgba(79, 70, 229, 0.12);
-    }
-    .proj-item:hover::before { transform: scaleX(1); }
-    .proj-item:last-child { margin-bottom: 0; }
+    .proj-item:hover { transform: translateY(-2px); border-color: var(--brand); }
     .proj-num {
-      font-family: "Sora", sans-serif;
-      font-weight: 800;
-      font-size: 1.4rem;
-      line-height: 1;
-      color: transparent;
-      -webkit-text-stroke: 1.2px rgba(79, 70, 229, 0.4);
+      font-family: "Space Mono", monospace;
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.2;
+      color: var(--brand);
       flex-shrink: 0;
       padding-top: 2px;
       user-select: none;
     }
     .proj-content { flex: 1; min-width: 0; }
-    .proj-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .proj-head { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; }
-    .proj-name { font-weight: 700; font-size: 0.98rem; }
-    .proj-client { font-weight: 500; font-size: 0.78rem; color: var(--muted); }
+    .proj-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+    .proj-name { font-weight: 700; font-size: 0.96rem; color: var(--ink); }
+    .proj-client {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      font-weight: 600;
+      font-size: 0.72rem;
+      color: var(--brand);
+      vertical-align: middle;
+    }
+    .proj-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .proj-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.8rem;
+      gap: 5px;
+      font-family: "Space Mono", monospace;
+      font-size: 0.76rem;
       color: var(--brand);
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
     }
-    .proj-link svg { width: 13px; height: 13px; transition: transform 0.2s ease; }
+    .proj-link svg { width: 12px; height: 12px; }
     .proj-link:hover { text-decoration: underline; }
-    .proj-link:hover svg { transform: translate(2px, -2px); }
-    .proj-desc { color: var(--muted); font-size: 0.87rem; margin-top: 5px; }
-    .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .proj-desc { color: var(--muted); font-size: 0.85rem; margin-top: 5px; line-height: 1.65; }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
     .proj-tags span {
-      padding: 3px 11px;
-      border-radius: 100px;
-      background: var(--brand-soft);
-      color: var(--brand);
-      font-size: 0.72rem;
-      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      color: #363945;
+      font-family: "Space Mono", monospace;
+      font-size: 0.7rem;
+      font-weight: 400;
     }
 
     /* Note */
     .cv-note {
-      position: relative;
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-top: 28px;
-      padding: 16px 20px;
-      border-radius: 14px;
-      background: linear-gradient(120deg, var(--brand), var(--brand-2));
-      color: #fff;
-      font-size: 0.9rem;
-      box-shadow: 0 12px 30px rgba(79, 70, 229, 0.3);
-      overflow: hidden;
+      margin-top: 24px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--dark);
+      border: 1px solid var(--dark-border);
+      color: #f0f0f5;
+      font-size: 0.88rem;
     }
-    .cv-note::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
-      background-size: 18px 18px;
-      opacity: 0.4;
-      pointer-events: none;
-    }
-    .cv-note svg { width: 20px; height: 20px; flex-shrink: 0; position: relative; z-index: 1; }
-    .cv-note span { position: relative; z-index: 1; }
+    .cv-note svg { width: 19px; height: 19px; flex-shrink: 0; color: var(--accent); }
 
-    /* ---------- Responsive ---------- */
-    @media (max-width: 760px) {
-      body { padding: 16px 10px; }
-      .cv-head { padding: 30px 24px; }
-      .cv-body { padding: 26px 22px 34px; }
-      .cv-head-inner { flex-direction: column; text-align: center; gap: 14px; }
-      .cv-avatar { width: 68px; height: 68px; font-size: 1.35rem; border-radius: 18px; }
-      .cv-name { font-size: 1.7rem; }
+    /* ---------- Responsive (Screen Only — never affects A4 print) ---------- */
+    @media screen and (max-width: 760px) {
+      body { padding: 16px 10px 32px; }
+      .cv-head { padding: 26px 20px; }
+      .cv-body { padding: 22px 18px 28px; }
+      .cv-head-inner { flex-direction: column; text-align: center; gap: 12px; }
+      .cv-avatar { width: 64px; height: 64px; font-size: 1.25rem; }
+      .cv-name { font-size: 1.65rem; }
       .cv-contact { justify-content: center; }
-      .cv-head::after { font-size: 6rem; right: -6px; bottom: -20px; }
+      .cv-head::after { font-size: 5.5rem; right: 4px; bottom: -18px; }
       .skill-groups { grid-template-columns: 1fr; }
-      .edu-card { flex-wrap: wrap; gap: 12px; }
+      .edu-card { flex-wrap: wrap; gap: 10px; }
       .edu-year { width: 100%; text-align: center; }
-      .proj-item { flex-direction: column; gap: 8px; }
-      .proj-num { font-size: 1.1rem; }
+      .proj-item { flex-direction: column; gap: 6px; }
     }
 
-    /* ---------- Print ---------- */
+    /* ---------- Print (A4 optimized: crisp 2-page layout, no wasted whitespace) ---------- */
     @media print {
-      body { background: #fff; padding: 0; }
-      .toolbar { display: none; }
-      .cv { box-shadow: none; border-radius: 0; max-width: 100%; animation: none; }
-      .cv-head {
+      @page {
+        size: A4 portrait;
+        margin: 0.9cm 1.1cm;
+      }
+
+      body {
         background: #fff !important;
-        color: #111;
-        border-bottom: 3px solid var(--brand);
-        padding: 8px 0 16px;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 9pt;
+        line-height: 1.45;
       }
-      .cv-head::before, .cv-head::after { display: none; }
+
+      .toolbar { display: none !important; }
+
+      .cv {
+        max-width: 100% !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        animation: none !important;
+        overflow: visible !important;
+      }
+
+      /* Compact dark editorial header */
+      .cv-head {
+        padding: 16px 22px 14px !important;
+        border-radius: 10px !important;
+        border-bottom: 3px solid var(--accent) !important;
+        break-inside: avoid;
+      }
+      .cv-head::after {
+        font-size: 5rem;
+        right: 12px;
+        bottom: -14px;
+      }
+      .cv-head-inner { gap: 14px !important; }
       .cv-avatar {
-        background: var(--brand-soft);
-        color: var(--brand);
-        border-color: var(--line);
-        box-shadow: none;
+        width: 54px !important;
+        height: 54px !important;
+        font-size: 1.15rem !important;
+        border-radius: 12px !important;
+        box-shadow: none !important;
       }
-      .cv-name { color: #111; -webkit-text-fill-color: initial; }
-      .cv-nick { color: #333; }
-      .cv-role { background: var(--brand-soft); color: var(--brand); border-color: var(--line); }
-      .cv-contact { color: #333; }
-      .c-item { background: #f4f5fa; border-color: var(--line); color: #333; }
-      .cv-h { color: var(--brand); }
-      .h-icon { background: var(--brand); }
-      .cv-p { background: #f7f8fd; border-color: var(--line); color: #333; }
-      .edu-card, .skill-group, .proj-item { border-color: #ddd; box-shadow: none; }
-      .edu-card:hover, .skill-group:hover, .proj-item:hover { transform: none; border-color: #ddd; box-shadow: none; }
-      .skill-group li, .proj-tags span { background: #eef0f7 !important; color: #333; }
-      .skill-group li:hover { transform: none; background: #eef0f7; }
-      .edu-year { background: var(--brand-soft); color: var(--brand); box-shadow: none; }
-      .proj-num { color: rgba(79, 70, 229, 0.6); -webkit-text-stroke: 0; }
-      .cv-note { background: #f4f5fa; color: #333; box-shadow: none; border: 1px solid var(--line); }
-      .cv-note::after { display: none; }
-      .cv-note svg { color: var(--brand); }
-      @page { margin: 1.4cm; }
-      .cv-section { break-inside: avoid; }
-      .proj-item { break-inside: avoid; }
-      .skill-groups { grid-template-columns: 1fr 1fr 1fr; }
+      .cv-name { font-size: 16pt !important; }
+      .cv-nick { font-size: 8.2pt !important; margin-top: 1px !important; }
+      .cv-role {
+        margin-top: 6px !important;
+        padding: 3px 10px !important;
+        font-size: 7.8pt !important;
+      }
+      .cv-contact { margin-top: 10px !important; gap: 5px !important; }
+      .c-item {
+        padding: 3px 8px !important;
+        font-size: 7.4pt !important;
+        border-radius: 6px !important;
+      }
+      .c-item svg { width: 11px !important; height: 11px !important; }
+
+      /* Compact body sections */
+      .cv-body { padding: 14px 4px 0 !important; }
+      .cv-section {
+        margin-bottom: 13px !important;
+        break-inside: auto !important;
+      }
+      .cv-h {
+        font-size: 10pt !important;
+        margin-bottom: 7px !important;
+        gap: 8px !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+      .h-icon { width: 22px !important; height: 22px !important; border-radius: 6px !important; }
+      .h-icon svg { width: 12px !important; height: 12px !important; }
+
+      .cv-p {
+        padding: 9px 13px !important;
+        font-size: 8.6pt !important;
+        line-height: 1.55 !important;
+        border-radius: 0 8px 8px 0 !important;
+        break-inside: avoid;
+      }
+
+      /* Education */
+      .edu-card {
+        padding: 9px 13px !important;
+        gap: 12px !important;
+        border-radius: 8px !important;
+        break-inside: avoid;
+      }
+      .edu-icon { width: 34px !important; height: 34px !important; border-radius: 8px !important; }
+      .edu-icon svg { width: 17px !important; height: 17px !important; }
+      .edu-name { font-size: 9pt !important; }
+      .edu-meta { font-size: 8pt !important; }
+      .edu-year { padding: 3px 10px !important; font-size: 7.4pt !important; }
+
+      /* Skills — 3 compact columns */
+      .skill-groups {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 8px !important;
+      }
+      .skill-group {
+        padding: 9px 11px !important;
+        border-radius: 8px !important;
+        break-inside: avoid;
+      }
+      .skill-group h4 { font-size: 8.5pt !important; margin-bottom: 6px !important; }
+      .skill-group h4 svg { width: 13px !important; height: 13px !important; }
+      .skill-group ul { gap: 4px !important; }
+      .skill-group li {
+        padding: 2px 7px !important;
+        font-size: 7.4pt !important;
+        border-radius: 5px !important;
+      }
+
+      /* Projects — 2-column grid for clean, dense A4 layout */
+      .proj-list {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+      }
+      .proj-item {
+        padding: 9px 11px !important;
+        gap: 8px !important;
+        border-radius: 8px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .proj-num { font-size: 8.8pt !important; }
+      .proj-head { gap: 4px !important; }
+      .proj-name { font-size: 8.8pt !important; }
+      .proj-client { font-size: 6.8pt !important; padding: 1px 5px !important; }
+      .proj-links { gap: 8px !important; margin-top: 2px; }
+      .proj-link { font-size: 7pt !important; }
+      .proj-link svg { width: 10px !important; height: 10px !important; }
+      .proj-desc { font-size: 7.8pt !important; line-height: 1.45 !important; margin-top: 4px !important; }
+      .proj-tags { gap: 4px !important; margin-top: 6px !important; }
+      .proj-tags span { font-size: 6.8pt !important; padding: 1px 6px !important; border-radius: 4px !important; }
+
+      /* Note */
+      .cv-note {
+        margin-top: 12px !important;
+        padding: 9px 14px !important;
+        border-radius: 8px !important;
+        font-size: 8.2pt !important;
+        break-inside: avoid !important;
+      }
+      .cv-note svg { width: 15px !important; height: 15px !important; }
     }
   </style>
 </head>
@@ -477,22 +603,23 @@
   <div class="toolbar">
     <button class="btn btn-print" onclick="window.print()" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
-      บันทึกเป็น PDF / พิมพ์
+      <span data-i18n="toolbar.print">บันทึกเป็น PDF / พิมพ์</span>
     </button>
+    <button class="btn btn-lang" id="cvLangBtn" type="button" aria-label="Switch to English">EN</button>
     <a class="btn btn-back" href="index.html">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
-      กลับสู่เว็บโปรไฟล์
+      <span data-i18n="toolbar.back">กลับสู่เว็บโปรไฟล์</span>
     </a>
   </div>
 
   <article class="cv">
     <header class="cv-head">
       <div class="cv-head-inner">
-        <div class="cv-avatar" aria-hidden="true">SY</div>
+        <div class="cv-avatar" aria-hidden="true">SY_</div>
         <div>
-          <h1 class="cv-name">ซาฮีรัม เจ๊ะหะ</h1>
-          <p class="cv-nick">Sahiram Jehha (ซียัง) · อายุ 21 ปี</p>
-          <span class="cv-role">Full-Stack Web Developer · นักศึกษา วิศวกรรมคอมพิวเตอร์ ปี 3</span>
+          <h1 class="cv-name" data-i18n="head.name">ซาฮีรัม เจ๊ะหะ</h1>
+          <p class="cv-nick" data-i18n="head.nick">Sahiram Jehha (ซียัง) · อายุ 21 ปี</p>
+          <span class="cv-role" data-i18n="head.role">Full-Stack Web Developer · นักศึกษา วิศวกรรมคอมพิวเตอร์ ปี 3</span>
         </div>
       </div>
       <div class="cv-contact">
@@ -505,12 +632,16 @@
           <a href="mailto:sahiramm12345@gmail.com">sahiramm12345@gmail.com</a>
         </span>
         <span class="c-item">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          <a href="https://github.com/Sxyannnnnnn07" target="_blank" rel="noopener">github.com/Sxyannnnnnn07</a>
+        </span>
+        <span class="c-item">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
           <a href="https://www.facebook.com/search/top?q=Sahiram%20Jehha" target="_blank" rel="noopener">Sahiram Jehha</a>
         </span>
         <span class="c-item">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
-          <a href="https://line.me/ti/p/~yangxd_exe" target="_blank" rel="noopener">yangxd_exe</a>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+          <a href="https://line.me/ti/p/~yangxd_exe" target="_blank" rel="noopener">LINE: yangxd_exe</a>
         </span>
       </div>
     </header>
@@ -521,9 +652,9 @@
           <span class="h-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           </span>
-          เกี่ยวกับผม
+          <span data-i18n="sec.about">เกี่ยวกับผม</span>
         </h2>
-        <p class="cv-p">
+        <p class="cv-p" data-i18n="about.bio">
           นักศึกษาชั้นปีที่ 3 คณะวิศวกรรมศาสตร์ สาขาวิศวกรรมคอมพิวเตอร์ มหาวิทยาลัยนราธิวาสราชนครินทร์
           ผู้หลงใหลในการพัฒนาเว็บแอปพลิเคชันแบบครบวงจร ตั้งแต่การออกแบบอินเทอร์เฟซจนถึงระบบหลังบ้าน
           ชอบเรียนรู้เทคโนโลยีใหม่ๆ และให้ความสำคัญกับคุณภาพของโค้ดและประสบการณ์ที่ดีของผู้ใช้
@@ -535,17 +666,17 @@
           <span class="h-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 10v6"/></svg>
           </span>
-          การศึกษา
+          <span data-i18n="sec.edu">การศึกษา</span>
         </h2>
         <div class="edu-card">
           <span class="edu-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
           </span>
           <div class="edu-info">
-            <p class="edu-name">มหาวิทยาลัยนราธิวาสราชนครินทร์</p>
-            <p class="edu-meta">คณะวิศวกรรมศาสตร์ · สาขาวิศวกรรมคอมพิวเตอร์</p>
+            <p class="edu-name" data-i18n="edu.uni">มหาวิทยาลัยนราธิวาสราชนครินทร์</p>
+            <p class="edu-meta" data-i18n="edu.major">คณะวิศวกรรมศาสตร์ · สาขาวิศวกรรมคอมพิวเตอร์</p>
           </div>
-          <span class="edu-year">ปัจจุบัน · ชั้นปี 3</span>
+          <span class="edu-year" data-i18n="edu.year">ปัจจุบัน · ชั้นปี 3</span>
         </div>
       </section>
 
@@ -554,7 +685,7 @@
           <span class="h-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
           </span>
-          ทักษะ
+          <span data-i18n="sec.skills">ทักษะ</span>
         </h2>
         <div class="skill-groups">
           <div class="skill-group">
@@ -574,7 +705,7 @@
           <div class="skill-group">
             <h4>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
-              ฐานข้อมูล
+              <span data-i18n="skills.db">ฐานข้อมูล</span>
             </h4>
             <ul><li>MySQL</li><li>Supabase</li><li>PostgreSQL</li><li>MongoDB</li></ul>
           </div>
@@ -586,142 +717,221 @@
           <span class="h-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
           </span>
-          ผลงาน / โปรเจกต์
+          <span data-i18n="sec.projects">ผลงาน / โปรเจกต์</span>
         </h2>
 
-        <div class="proj-item">
-          <span class="proj-num" aria-hidden="true">01</span>
-          <div class="proj-content">
-            <div class="proj-head">
-              <span class="proj-name">Jehha Sneaker</span>
-              <div class="proj-links">
-                <a class="proj-link" href="https://jehha-sneaker.vercel.app/" target="_blank" rel="noopener">
-                  jehha-sneaker.vercel.app
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </a>
-                <a class="proj-link" href="https://github.com/Sxyannnnnnn07/shoeshop-ecommerce" target="_blank" rel="noopener">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                  GitHub
-                </a>
+        <div class="proj-list">
+          <div class="proj-item">
+            <span class="proj-num" aria-hidden="true">01</span>
+            <div class="proj-content">
+              <div class="proj-head">
+                <span class="proj-name">Jehha Sneaker</span>
+                <div class="proj-links">
+                  <a class="proj-link" href="https://jehha-sneaker.vercel.app/" target="_blank" rel="noopener">
+                    jehha-sneaker.vercel.app
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                  </a>
+                  <a class="proj-link" href="https://github.com/Sxyannnnnnn07/shoeshop-ecommerce" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                    GitHub
+                  </a>
+                </div>
               </div>
+              <p class="proj-desc" data-i18n="proj.p1">เว็บร้านขายรองเท้าออนไลน์ ดีไซน์ทันสมัย รองรับการใช้งานบนมือถือ</p>
+              <div class="proj-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
             </div>
-            <p class="proj-desc">เว็บร้านขายรองเท้าออนไลน์ ดีไซน์ทันสมัย รองรับการใช้งานบนมือถือ</p>
-            <div class="proj-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
           </div>
-        </div>
 
-        <div class="proj-item">
-          <span class="proj-num" aria-hidden="true">02</span>
-          <div class="proj-content">
-            <div class="proj-head">
-              <span class="proj-name">To-Do List</span>
-              <div class="proj-links">
-                <a class="proj-link" href="https://to-do-list-eta-rose.vercel.app/" target="_blank" rel="noopener">
-                  to-do-list-eta-rose.vercel.app
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </a>
-                <a class="proj-link" href="https://github.com/Sxyannnnnnn07/To-do-list" target="_blank" rel="noopener">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                  GitHub
-                </a>
+          <div class="proj-item">
+            <span class="proj-num" aria-hidden="true">02</span>
+            <div class="proj-content">
+              <div class="proj-head">
+                <span class="proj-name">To-Do List</span>
+                <div class="proj-links">
+                  <a class="proj-link" href="https://to-do-list-eta-rose.vercel.app/" target="_blank" rel="noopener">
+                    to-do-list-eta-rose.vercel.app
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                  </a>
+                  <a class="proj-link" href="https://github.com/Sxyannnnnnn07/To-do-list" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                    GitHub
+                  </a>
+                </div>
               </div>
+              <p class="proj-desc" data-i18n="proj.p2">เว็บแอปจัดการรายการสิ่งที่ต้องทำ เรียบง่าย ช่วยวางแผนงานได้ทุกวัน</p>
+              <div class="proj-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
             </div>
-            <p class="proj-desc">เว็บแอปจัดการรายการสิ่งที่ต้องทำ เรียบง่าย ช่วยวางแผนงานได้ทุกวัน</p>
-            <div class="proj-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
           </div>
-        </div>
 
-        <div class="proj-item">
-          <span class="proj-num" aria-hidden="true">03</span>
-          <div class="proj-content">
-            <div class="proj-head">
-              <span class="proj-name">Windows HUP</span>
-              <div class="proj-links">
-                <a class="proj-link" href="https://windows-hup.vercel.app/" target="_blank" rel="noopener">
-                  windows-hup.vercel.app
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </a>
-                <a class="proj-link" href="https://github.com/Sxyannnnnnn07/windows-hup" target="_blank" rel="noopener">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                  GitHub
-                </a>
+          <div class="proj-item">
+            <span class="proj-num" aria-hidden="true">03</span>
+            <div class="proj-content">
+              <div class="proj-head">
+                <span class="proj-name">Windows HUP</span>
+                <div class="proj-links">
+                  <a class="proj-link" href="https://windows-hup.vercel.app/" target="_blank" rel="noopener">
+                    windows-hup.vercel.app
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                  </a>
+                  <a class="proj-link" href="https://github.com/Sxyannnnnnn07/windows-hup" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                    GitHub
+                  </a>
+                </div>
               </div>
+              <p class="proj-desc" data-i18n="proj.p3">เว็บแอปพลิเคชันเครื่องมือช่วยเหลือผู้ใช้ระบบปฏิบัติการ Windows</p>
+              <div class="proj-tags"><span>Node.js</span><span>JavaScript</span></div>
             </div>
-            <p class="proj-desc">เว็บแอปพลิเคชันเครื่องมือช่วยเหลือผู้ใช้ระบบปฏิบัติการ Windows</p>
-            <div class="proj-tags"><span>Node.js</span><span>JavaScript</span></div>
           </div>
-        </div>
 
-        <div class="proj-item">
-          <span class="proj-num" aria-hidden="true">04</span>
-          <div class="proj-content">
-            <div class="proj-head">
-              <span class="proj-name">Baan Waenta</span>
-              <div class="proj-links">
-                <a class="proj-link" href="https://baan-waenta.onrender.com/" target="_blank" rel="noopener">
-                  baan-waenta.onrender.com
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </a>
-                <a class="proj-link" href="https://github.com/Sxyannnnnnn07/baan-waenta" target="_blank" rel="noopener">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                  GitHub
-                </a>
+          <div class="proj-item">
+            <span class="proj-num" aria-hidden="true">04</span>
+            <div class="proj-content">
+              <div class="proj-head">
+                <span class="proj-name">Baan Waenta</span>
+                <div class="proj-links">
+                  <a class="proj-link" href="https://baan-waenta.onrender.com/" target="_blank" rel="noopener">
+                    baan-waenta.onrender.com
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                  </a>
+                  <a class="proj-link" href="https://github.com/Sxyannnnnnn07/baan-waenta" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                    GitHub
+                  </a>
+                </div>
               </div>
+              <p class="proj-desc" data-i18n="proj.p4">ร้านแว่นตายุคใหม่ที่ผสานเทคโนโลยีสั่งตัดเลนส์และการลองแว่นตาออนไลน์อัจฉริยะ ค้นหาแว่นคู่ใจที่เข้ากับใบหน้าคุณที่สุดได้แล้ว</p>
+              <div class="proj-tags"><span>Node.js</span><span>Express</span><span>MySQL</span></div>
             </div>
-            <p class="proj-desc">ร้านแว่นตายุคใหม่ที่ผสานเทคโนโลยีสั่งตัดเลนส์และการลองแว่นตาออนไลน์อัจฉริยะ ค้นหาแว่นคู่ใจที่เข้ากับใบหน้าคุณที่สุดได้แล้ว</p>
-            <div class="proj-tags"><span>Node.js</span><span>Express</span><span>MySQL</span></div>
           </div>
-        </div>
 
-        <div class="proj-item">
-          <span class="proj-num" aria-hidden="true">05</span>
-          <div class="proj-content">
-            <div class="proj-head">
-              <span class="proj-name">FN Fashion <span class="proj-client">(งานลูกค้า)</span></span>
-              <div class="proj-links">
-                <a class="proj-link" href="https://fn-fashion.vercel.app/" target="_blank" rel="noopener">
-                  fn-fashion.vercel.app
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </a>
-                <a class="proj-link" href="https://github.com/Sxyannnnnnn07/fn" target="_blank" rel="noopener">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                  GitHub
-                </a>
+          <div class="proj-item">
+            <span class="proj-num" aria-hidden="true">05</span>
+            <div class="proj-content">
+              <div class="proj-head">
+                <span class="proj-name">FN Fashion <span class="proj-client" data-i18n="proj.clientBadge">งานลูกค้า</span></span>
+                <div class="proj-links">
+                  <a class="proj-link" href="https://fn-fashion.vercel.app/" target="_blank" rel="noopener">
+                    fn-fashion.vercel.app
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                  </a>
+                  <a class="proj-link" href="https://github.com/Sxyannnnnnn07/fn" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                    GitHub
+                  </a>
+                </div>
               </div>
+              <p class="proj-desc" data-i18n="proj.p5">เว็บร้านแฟชั่นที่รับพัฒนาให้ลูกค้า — ดูแลเฉพาะฝั่งหน้าบ้าน (front-end) ทั้งหมด ไม่มีระบบหลังบ้าน ดีไซน์เรียบหรู เน้นประสบการณ์ช้อปปิ้งบนมือถือ</p>
+              <div class="proj-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
             </div>
-            <p class="proj-desc">เว็บร้านแฟชั่นที่รับพัฒนาให้ลูกค้า — ดูแลเฉพาะฝั่งหน้าบ้าน (front-end) ทั้งหมด ไม่มีระบบหลังบ้าน ดีไซน์เรียบหรู เน้นประสบการณ์ช้อปปิ้งบนมือถือ</p>
-            <div class="proj-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
           </div>
-        </div>
 
-        <div class="proj-item">
-          <span class="proj-num" aria-hidden="true">06</span>
-          <div class="proj-content">
-            <div class="proj-head">
-              <span class="proj-name">AI Life Buddy <span class="proj-client">(งานลูกค้า)</span></span>
-              <div class="proj-links">
-                <a class="proj-link" href="https://ai-life-buddy.vercel.app/" target="_blank" rel="noopener">
-                  ai-life-buddy.vercel.app
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-                </a>
-                <a class="proj-link" href="https://github.com/Sxyannnnnnn07/ai-life-buddy" target="_blank" rel="noopener">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                  GitHub
-                </a>
+          <div class="proj-item">
+            <span class="proj-num" aria-hidden="true">06</span>
+            <div class="proj-content">
+              <div class="proj-head">
+                <span class="proj-name">AI Life Buddy <span class="proj-client" data-i18n="proj.clientBadge">งานลูกค้า</span></span>
+                <div class="proj-links">
+                  <a class="proj-link" href="https://ai-life-buddy.vercel.app/" target="_blank" rel="noopener">
+                    ai-life-buddy.vercel.app
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                  </a>
+                  <a class="proj-link" href="https://github.com/Sxyannnnnnn07/ai-life-buddy" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                    GitHub
+                  </a>
+                </div>
               </div>
+              <p class="proj-desc" data-i18n="proj.p6">เว็บแอปพลิเคชันแชทบอท AI คู่หูดูแลชีวิตประจำวัน พัฒนาให้ลูกค้าตามความต้องการ (Client Project) — โดดเด่นด้วยฟีเจอร์ AI Chat Studio สนทนาอัจฉริยะ ติดตามภารกิจรายวัน และระบบสัตว์เลี้ยงคู่หูเสมือนจริง</p>
+              <div class="proj-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span><span>Supabase</span></div>
             </div>
-            <p class="proj-desc">เว็บแอปพลิเคชันแชทบอท AI คู่หูดูแลชีวิตประจำวัน พัฒนาให้ลูกค้าตามความต้องการ (Client Project) — โดดเด่นด้วยฟีเจอร์ AI Chat Studio สนทนาอัจฉริยะ ติดตามภารกิจรายวัน และระบบสัตว์เลี้ยงคู่หูเสมือนจริง</p>
-            <div class="proj-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span><span>Supabase</span></div>
           </div>
         </div>
       </section>
 
       <div class="cv-note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
-        <span>เปิดรับโอกาสฝึกงาน งานพาร์ทไทม์ หรือโปรเจกต์ฟรีแลนซ์ — ยินดีพูดคุยทุกช่องทาง</span>
+        <span data-i18n="note.text">เปิดรับโอกาสฝึกงาน งานพาร์ทไทม์ หรือโปรเจกต์ฟรีแลนซ์ — ยินดีพูดคุยทุกช่องทาง</span>
       </div>
     </div>
   </article>
 
+  <script>
+    'use strict';
+    (() => {
+      const i18n = {
+        th: {
+          title: "CV — ซาฮีรัม เจ๊ะหะ",
+          "toolbar.print": "บันทึกเป็น PDF / พิมพ์",
+          "toolbar.back": "กลับสู่เว็บโปรไฟล์",
+          "head.name": "ซาฮีรัม เจ๊ะหะ",
+          "head.nick": "Sahiram Jehha (ซียัง) · อายุ 21 ปี",
+          "head.role": "Full-Stack Web Developer · นักศึกษา วิศวกรรมคอมพิวเตอร์ ปี 3",
+          "sec.about": "เกี่ยวกับผม",
+          "about.bio": "นักศึกษาชั้นปีที่ 3 คณะวิศวกรรมศาสตร์ สาขาวิศวกรรมคอมพิวเตอร์ มหาวิทยาลัยนราธิวาสราชนครินทร์ ผู้หลงใหลในการพัฒนาเว็บแอปพลิเคชันแบบครบวงจร ตั้งแต่การออกแบบอินเทอร์เฟซจนถึงระบบหลังบ้าน ชอบเรียนรู้เทคโนโลยีใหม่ๆ และให้ความสำคัญกับคุณภาพของโค้ดและประสบการณ์ที่ดีของผู้ใช้",
+          "sec.edu": "การศึกษา",
+          "edu.uni": "มหาวิทยาลัยนราธิวาสราชนครินทร์",
+          "edu.major": "คณะวิศวกรรมศาสตร์ · สาขาวิศวกรรมคอมพิวเตอร์",
+          "edu.year": "ปัจจุบัน · ชั้นปี 3",
+          "sec.skills": "ทักษะ",
+          "skills.db": "ฐานข้อมูล",
+          "sec.projects": "ผลงาน / โปรเจกต์",
+          "proj.clientBadge": "งานลูกค้า",
+          "proj.p1": "เว็บร้านขายรองเท้าออนไลน์ ดีไซน์ทันสมัย รองรับการใช้งานบนมือถือ",
+          "proj.p2": "เว็บแอปจัดการรายการสิ่งที่ต้องทำ เรียบง่าย ช่วยวางแผนงานได้ทุกวัน",
+          "proj.p3": "เว็บแอปพลิเคชันเครื่องมือช่วยเหลือผู้ใช้ระบบปฏิบัติการ Windows",
+          "proj.p4": "ร้านแว่นตายุคใหม่ที่ผสานเทคโนโลยีสั่งตัดเลนส์และการลองแว่นตาออนไลน์อัจฉริยะ ค้นหาแว่นคู่ใจที่เข้ากับใบหน้าคุณที่สุดได้แล้ว",
+          "proj.p5": "เว็บร้านแฟชั่นที่รับพัฒนาให้ลูกค้า — ดูแลเฉพาะฝั่งหน้าบ้าน (front-end) ทั้งหมด ไม่มีระบบหลังบ้าน ดีไซน์เรียบหรู เน้นประสบการณ์ช้อปปิ้งบนมือถือ",
+          "proj.p6": "เว็บแอปพลิเคชันแชทบอท AI คู่หูดูแลชีวิตประจำวัน พัฒนาให้ลูกค้าตามความต้องการ (Client Project) — โดดเด่นด้วยฟีเจอร์ AI Chat Studio สนทนาอัจฉริยะ ติดตามภารกิจรายวัน และระบบสัตว์เลี้ยงคู่หูเสมือนจริง",
+          "note.text": "เปิดรับโอกาสฝึกงาน งานพาร์ทไทม์ หรือโปรเจกต์ฟรีแลนซ์ — ยินดีพูดคุยทุกช่องทาง"
+        },
+        en: {
+          title: "CV — Sahiram Jehha",
+          "toolbar.print": "Save as PDF / Print",
+          "toolbar.back": "Back to Portfolio",
+          "head.name": "Sahiram Jehha",
+          "head.nick": "Siiyang · 21 years old",
+          "head.role": "Full-Stack Web Developer · Year 3 Computer Engineering Student",
+          "sec.about": "About Me",
+          "about.bio": "Third-year Computer Engineering student at Princess of Naradhiwas University passionate about building full-stack web applications from clean, responsive user interfaces to reliable back-end systems. Eager to learn new technologies with strong attention to code quality and user experience.",
+          "sec.edu": "Education",
+          "edu.uni": "Princess of Naradhiwas University",
+          "edu.major": "Faculty of Engineering · Computer Engineering",
+          "edu.year": "Present · Year 3",
+          "sec.skills": "Skills",
+          "skills.db": "Database",
+          "sec.projects": "Projects",
+          "proj.clientBadge": "Client Work",
+          "proj.p1": "An online sneaker store with a modern, mobile-friendly design",
+          "proj.p2": "A simple, clean to-do list app to help you plan your day",
+          "proj.p3": "A web-based utility app built for Windows users",
+          "proj.p4": "A next-gen eyewear store combining smart lens-ordering technology with an intelligent online virtual try-on — find the perfect pair for your face",
+          "proj.p5": "A fashion store website built for a client — front-end only, with no back-office system. Elegant, mobile-first shopping experience",
+          "proj.p6": "An AI companion and chatbot web application developed for a client — featuring an intelligent AI Chat Studio, daily task tracking, and an interactive virtual companion pet system",
+          "note.text": "Open to internships, part-time roles, and freelance web projects — feel free to reach out on any channel"
+        }
+      };
+
+      const btn = document.getElementById("cvLangBtn");
+      let lang = localStorage.getItem("lang") === "en" ? "en" : "th";
+
+      function apply(next) {
+        lang = next;
+        localStorage.setItem("lang", lang);
+        document.documentElement.lang = lang;
+        const dict = i18n[lang];
+        document.title = dict.title;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.dataset.i18n;
+          if (dict[k] !== undefined) el.textContent = dict[k];
+        });
+        btn.textContent = lang === "th" ? "EN" : "ไทย";
+        btn.setAttribute("aria-label", lang === "th" ? "Switch to English" : "สลับเป็นภาษาไทย");
+      }
+
+      btn.addEventListener("click", () => apply(lang === "th" ? "en" : "th"));
+      apply(lang);
+    })();
+  </script>
 </body>
 </html>
