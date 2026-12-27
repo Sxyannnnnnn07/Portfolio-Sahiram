@@ -250,6 +250,56 @@
             </div>
           </div>
         </div>
+
+        <article class="achievement-card reveal">
+          <button type="button" class="achievement-media" data-gallery-open="0" data-i18n-aria="ach.viewPhotos" aria-label="กดดูรูปเพิ่มเติม">
+            <img src="assets/achievements/cabling-poster.jpg" alt="Cabling Contest 2026 — Sahiram Jehha" loading="lazy" />
+            <span class="achievement-zoom" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg>
+            </span>
+          </button>
+
+          <div class="achievement-body">
+            <div class="achievement-badges">
+              <span class="ach-badge ach-badge--accent" data-i18n="ach.badgeMain">★ เกียรติประวัติ &amp; การแข่งขัน</span>
+              <span class="ach-badge" data-i18n="ach.badgeRank">อันดับ 5 / 30 ทีม · ภาคใต้</span>
+            </div>
+
+            <h3 class="achievement-title" data-i18n="ach.title">
+              ผ่านเข้ารอบชิงชนะเลิศระดับประเทศ — สุดยอดทักษะสายสัญญาณ Cabling Contest ปีที่ 14 (2026)
+            </h3>
+
+            <p class="achievement-desc" data-i18n="ach.desc">
+              ได้รับรางวัลชนะเลิศอันดับที่ 5 จาก 30 ทีม ในรอบคัดเลือกระดับภาคใต้ การแข่งขัน “สุดยอดทักษะสายสัญญาณ Cabling Contest ปีที่ 14” จัดโดย บริษัท อินเตอร์ลิ้งค์ คอมมิวนิเคชั่น จำกัด (มหาชน) และได้รับคัดเลือกเป็นตัวแทนมหาวิทยาลัยเข้าร่วมการแข่งขันรอบชิงชนะเลิศระดับประเทศ ณ จังหวัดระยอง
+            </p>
+
+            <ul class="facts achievement-facts">
+              <li>
+                <span class="fact-label" data-i18n="ach.fEventLabel">การแข่งขันระดับประเทศ</span>
+                <span class="fact-value" data-i18n="ach.fEventValue">19–21 พ.ย. 2569 · จ.ระยอง</span>
+              </li>
+              <li>
+                <span class="fact-label" data-i18n="ach.fTeamLabel">ผู้เข้าแข่งขัน</span>
+                <span class="fact-value" data-i18n="ach.fTeamValue">นายซาฮีรัม เจ๊ะหะ · นายอัฟฎอล แลแดสรี</span>
+              </li>
+              <li>
+                <span class="fact-label" data-i18n="ach.fAdvisorLabel">อาจารย์ผู้ดูแล</span>
+                <span class="fact-value" data-i18n="ach.fAdvisorValue">อ.อาฟีพ จิการะจิ</span>
+              </li>
+            </ul>
+
+            <div class="achievement-actions">
+              <button type="button" class="btn btn-primary" data-gallery-open="0">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                <span data-i18n="ach.viewPhotos">กดดูรูปเพิ่มเติม (7 รูป)</span>
+              </button>
+              <a class="btn btn-ghost" href="https://eng.pnu.ac.th/cabling26/" target="_blank" rel="noopener">
+                <span data-i18n="ach.sourceLink">อ่านข่าวจากเว็บคณะฯ</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -664,6 +714,30 @@
       </a>
     </div>
   </footer>
+
+  <!-- ===== Gallery modal ===== -->
+  <div class="gallery-modal" id="galleryModal" aria-hidden="true">
+    <div class="gallery-backdrop" data-gallery-close></div>
+    <div class="gallery-panel" role="dialog" aria-modal="true" aria-labelledby="galleryCaption">
+      <div class="gallery-head">
+        <span class="gallery-counter" id="galleryCounter">1 / 7</span>
+        <span class="gallery-caption" id="galleryCaption"></span>
+        <button class="icon-btn gallery-close" id="galleryClose" type="button" data-gallery-close aria-label="ปิดแกลเลอรี">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="gallery-stage">
+        <button class="gallery-nav gallery-prev" id="galleryPrev" type="button" aria-label="รูปก่อนหน้า">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <img class="gallery-img" id="galleryImg" src="" alt="" />
+        <button class="gallery-nav gallery-next" id="galleryNext" type="button" aria-label="รูปถัดไป">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+      <div class="gallery-thumbs" id="galleryThumbs"></div>
+    </div>
+  </div>
 
   <!-- ===== Toast notification ===== -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

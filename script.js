@@ -52,6 +52,20 @@ const translations = {
     "about.fMajor": "สาขา",
     "about.fMajorValue": "วิศวกรรมคอมพิวเตอร์",
 
+    "ach.badgeMain": "★ เกียรติประวัติ & การแข่งขัน",
+    "ach.badgeRank": "อันดับ 5 / 30 ทีม · ภาคใต้",
+    "ach.title": "ผ่านเข้ารอบชิงชนะเลิศระดับประเทศ — สุดยอดทักษะสายสัญญาณ Cabling Contest ปีที่ 14 (2026)",
+    "ach.desc":
+      "ได้รับรางวัลชนะเลิศอันดับที่ 5 จาก 30 ทีม ในรอบคัดเลือกระดับภาคใต้ การแข่งขัน “สุดยอดทักษะสายสัญญาณ Cabling Contest ปีที่ 14” จัดโดย บริษัท อินเตอร์ลิ้งค์ คอมมิวนิเคชั่น จำกัด (มหาชน) และได้รับคัดเลือกเป็นตัวแทนมหาวิทยาลัยเข้าร่วมการแข่งขันรอบชิงชนะเลิศระดับประเทศ ณ จังหวัดระยอง",
+    "ach.fEventLabel": "การแข่งขันระดับประเทศ",
+    "ach.fEventValue": "19–21 พ.ย. 2569 · จ.ระยอง",
+    "ach.fTeamLabel": "ผู้เข้าแข่งขัน",
+    "ach.fTeamValue": "นายซาฮีรัม เจ๊ะหะ · นายอัฟฎอล แลแดสรี",
+    "ach.fAdvisorLabel": "อาจารย์ผู้ดูแล",
+    "ach.fAdvisorValue": "อ.อาฟีพ จิการะจิ",
+    "ach.viewPhotos": "กดดูรูปเพิ่มเติม (7 รูป)",
+    "ach.sourceLink": "อ่านข่าวจากเว็บคณะฯ",
+
     "stats.age": "อายุ (ปี)",
     "stats.projects": "โปรเจกต์",
     "stats.skills": "ทักษะที่ใช้",
@@ -131,6 +145,20 @@ const translations = {
     "about.fUniValue": "Princess of Naradhiwas University",
     "about.fMajor": "Major",
     "about.fMajorValue": "Computer Engineering",
+
+    "ach.badgeMain": "★ Achievement & Competition",
+    "ach.badgeRank": "5th / 30 Teams · Southern Region",
+    "ach.title": "National Finalist — 14th Cabling Contest 2026 (Network Cabling Skills Competition)",
+    "ach.desc":
+      "Placed 5th out of 30 teams in the Southern Regional Qualifier of the 14th Cabling Contest organized by Interlink Communication PCL, advancing to represent Princess of Naradhiwas University at the National Finals in Rayong.",
+    "ach.fEventLabel": "National Finals",
+    "ach.fEventValue": "19–21 Nov 2026 · Rayong",
+    "ach.fTeamLabel": "Competitors",
+    "ach.fTeamValue": "Sahiram Jehha · Afdon Ladaesari",
+    "ach.fAdvisorLabel": "Advisor",
+    "ach.fAdvisorValue": "Aj. Afif Jikaraji",
+    "ach.viewPhotos": "View More Photos (7)",
+    "ach.sourceLink": "Read Faculty News",
 
     "stats.age": "Age (years)",
     "stats.projects": "Projects",
@@ -606,6 +634,123 @@ const sectionObserver = new IntersectionObserver(
 );
 
 document.querySelectorAll("main section[id]").forEach((section) => sectionObserver.observe(section));
+
+/* ---------------- Achievement Photo Gallery ---------------- */
+
+(() => {
+  const modal = $("#galleryModal");
+  const imgEl = $("#galleryImg");
+  const counterEl = $("#galleryCounter");
+  const captionEl = $("#galleryCaption");
+  const thumbsEl = $("#galleryThumbs");
+  const prevBtn = $("#galleryPrev");
+  const nextBtn = $("#galleryNext");
+  const closeBtn = $("#galleryClose");
+  if (!modal || !imgEl || !thumbsEl) return;
+
+  const photos = [
+    {
+      src: "assets/achievements/cabling-poster.jpg",
+      th: "โปสเตอร์แสดงความยินดี — อันดับที่ 5 จาก 30 ทีม ระดับภาคใต้ Cabling Contest 2026",
+      en: "Congratulatory poster — 5th of 30 teams, Southern Regional Cabling Contest 2026"
+    },
+    {
+      src: "assets/achievements/cabling-2.jpg",
+      th: "ประกาศผลการแข่งขันรอบคัดเลือกระดับภาคใต้ Cabling Contest #14",
+      en: "Southern Regional Qualifier leaderboard — Cabling Contest #14"
+    },
+    {
+      src: "assets/achievements/cabling-7.jpg",
+      th: "ทีมตัวแทน ม.นราธิวาสราชนครินทร์ ถ่ายภาพร่วมกับถ้วยรางวัลพระราชทานฯ",
+      en: "PNU team with the Royal Trophy at the competition venue"
+    },
+    {
+      src: "assets/achievements/cabling-3.jpg",
+      th: "บรรยากาศการแข่งขันลงมือปฏิบัติติดตั้งและเข้าหัวสายสัญญาณจริง",
+      en: "Hands-on network cabling and rack installation during the competition"
+    },
+    {
+      src: "assets/achievements/cabling-4.jpg",
+      th: "ช่วงปฏิบัติการเข้าหัวสายและทดสอบระบบสายสัญญาณ",
+      en: "Cable termination and signal testing session"
+    },
+    {
+      src: "assets/achievements/cabling-5.jpg",
+      th: "การทำงานร่วมกันเป็นทีมระหว่างการแข่งขัน",
+      en: "Team collaboration during the timed challenge"
+    },
+    {
+      src: "assets/achievements/cabling-6.jpg",
+      th: "ภาพรวมสนามแข่งขันทักษะสายสัญญาณ Cabling Contest ปีที่ 14",
+      en: "Overview of the 14th Cabling Contest competition hall"
+    }
+  ];
+
+  let idx = 0;
+  let lastFocus = null;
+
+  photos.forEach((p, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "gallery-thumb";
+    b.setAttribute("aria-label", `Photo ${i + 1}`);
+    const tImg = document.createElement("img");
+    tImg.src = p.src;
+    tImg.alt = "";
+    tImg.loading = "lazy";
+    b.appendChild(tImg);
+    b.addEventListener("click", () => show(i));
+    thumbsEl.appendChild(b);
+  });
+
+  function show(nextIdx) {
+    idx = (nextIdx + photos.length) % photos.length;
+    const item = photos[idx];
+    const cap = lang === "en" ? item.en : item.th;
+    imgEl.src = item.src;
+    imgEl.alt = cap;
+    counterEl.textContent = `${idx + 1} / ${photos.length}`;
+    captionEl.textContent = cap;
+    thumbsEl.querySelectorAll(".gallery-thumb").forEach((t, i) => {
+      t.classList.toggle("active", i === idx);
+    });
+  }
+
+  function open(startIdx = 0) {
+    lastFocus = document.activeElement;
+    show(startIdx);
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    closeBtn.focus({ preventScroll: true });
+  }
+
+  function close() {
+    if (!modal.classList.contains("open")) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus({ preventScroll: true });
+  }
+
+  document.querySelectorAll("[data-gallery-open]").forEach((el) => {
+    el.addEventListener("click", () => open(parseInt(el.dataset.galleryOpen, 10) || 0));
+  });
+  modal.querySelectorAll("[data-gallery-close]").forEach((el) => el.addEventListener("click", close));
+  prevBtn.addEventListener("click", () => show(idx - 1));
+  nextBtn.addEventListener("click", () => show(idx + 1));
+
+  document.addEventListener("keydown", (e) => {
+    if (!modal.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") show(idx - 1);
+    else if (e.key === "ArrowRight") show(idx + 1);
+  });
+
+  window.addEventListener("langchange", () => {
+    if (modal.classList.contains("open")) show(idx);
+  });
+})();
 
 /* ---------------- Init ---------------- */
 
