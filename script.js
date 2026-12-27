@@ -87,9 +87,9 @@ const translations = {
     "projects.p1": "เว็บร้านขายรองเท้าออนไลน์ ดีไซน์ทันสมัย รองรับการใช้งานบนมือถือ",
     "projects.p2": "เว็บแอปจัดการรายการสิ่งที่ต้องทำ เรียบง่าย ช่วยวางแผนงานได้ทุกวัน",
     "projects.p3": "เว็บแอปพลิเคชันเครื่องมือช่วยเหลือผู้ใช้ระบบปฏิบัติการ Windows",
-    "projects.p4": "ร้านแว่นตายุคใหม่ที่ผสานเทคโนโลยีสั่งตัดเลนส์และการลองแว่นตาออนไลน์อัจฉริยะ ค้นหาแว่นคู่ใจที่เข้ากับใบหน้าคุณที่สุดได้แล้ว",
-    "projects.p5": "เว็บร้านแฟชั่นที่รับพัฒนาให้ลูกค้า — ดูแลเฉพาะฝั่งหน้าบ้าน (front-end) ทั้งหมด ไม่มีระบบหลังบ้าน ดีไซน์เรียบหรู เน้นประสบการณ์ช้อปปิ้งบนมือถือ",
-    "projects.p6": "เว็บแอปพลิเคชันแชทบอท AI คู่หูดูแลชีวิตประจำวัน พัฒนาให้ลูกค้าตามความต้องการ (Client Project) — โดดเด่นด้วยฟีเจอร์ AI Chat Studio สนทนาอัจฉริยะ ติดตามภารกิจรายวัน และระบบสัตว์เลี้ยงเสมือนจริง",
+    "projects.p4": "เว็บร้านแว่นตาออนไลน์ พร้อมระบบสั่งตัดเลนส์และลองแว่นเสมือนจริง",
+    "projects.p5": "เว็บร้านแฟชั่นที่รับพัฒนาให้ลูกค้า ฝั่งหน้าบ้านดีไซน์เรียบหรู รองรับมือถือ",
+    "projects.p6": "เว็บแชทบอท AI คู่หูและจัดการภารกิจรายวัน พัฒนาให้ลูกค้าครบวงจร",
     "projects.client": "★ งานลูกค้า",
     "projects.featured": "★ โปรเจกต์เด่น",
     "projects.view": "เยี่ยมชมโปรเจกต์",
@@ -181,9 +181,9 @@ const translations = {
     "projects.p1": "An online sneaker store with a modern, mobile-friendly design",
     "projects.p2": "A simple, clean to-do list app to help you plan your day",
     "projects.p3": "A web-based utility app built for Windows users",
-    "projects.p4": "A next-gen eyewear store combining smart lens-ordering technology with an intelligent online virtual try-on — find the perfect pair for your face",
-    "projects.p5": "A fashion store website built for a client — front-end only, with no back-office system. Elegant, mobile-first shopping experience",
-    "projects.p6": "An AI companion and chatbot web application developed for a client — featuring an intelligent AI Chat Studio, daily task tracking, and an interactive virtual companion pet system",
+    "projects.p4": "Online eyewear store with smart lens ordering and virtual try-on",
+    "projects.p5": "Client fashion store website — elegant mobile-first front-end design",
+    "projects.p6": "Client AI companion chatbot & daily task web app built full-stack",
     "projects.client": "★ Client work",
     "projects.featured": "★ Featured",
     "projects.view": "Visit project",
@@ -505,9 +505,9 @@ document.querySelectorAll(".copy-btn[data-copy]").forEach((btn) => {
         );
         break;
       case "skills":
-        appendLine("Frontend: HTML, CSS, JavaScript");
-        appendLine("Backend: Node.js, Next.js, Python, SQL");
-        appendLine("Database: MySQL, Supabase, PostgreSQL, MongoDB");
+        appendLine("Frontend: HTML, CSS, JavaScript, React, Next.js, Tailwind CSS");
+        appendLine("Backend: Node.js, Express.js, REST API, Python, SQL");
+        appendLine("Database: MySQL, PostgreSQL, Supabase, MongoDB, Firebase, Prisma");
         break;
       case "projects":
         appendLine("1. Jehha Sneaker  2. To-Do List  3. Windows HUP");
