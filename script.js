@@ -15,7 +15,6 @@ const translations = {
     "nav.about": "เกี่ยวกับผม",
     "nav.skills": "ทักษะ",
     "nav.projects": "ผลงาน",
-    "nav.blog": "บล็อก",
     "nav.contact": "ติดต่อ",
 
     "hero.available": "เปิดรับโอกาสและงานใหม่",
@@ -81,18 +80,6 @@ const translations = {
     "projects.featured": "★ โปรเจกต์เด่น",
     "projects.view": "เยี่ยมชมโปรเจกต์",
 
-    "blog.tag": "บล็อกของผม",
-    "blog.title": "บทความล่าสุด",
-    "blog.sub": "เรื่องราว บทเรียน และประสบการณ์ที่อยากแชร์ — อัปเดตผ่าน CMS โดยไม่ต้องแตะโค้ด",
-    "blog.loading": "กำลังโหลดบทความ…",
-    "blog.empty": "ยังไม่มีบทความ — เขียนบทความแรกได้ผ่านระบบจัดการเนื้อหา (/admin/)",
-    "blog.error": "โหลดบทความไม่สำเร็จ ลองรีเฟรชอีกครั้ง",
-    "blog.read": "อ่านบทความ",
-    "blog.writtenBy": "เขียนโดย",
-    "blog.readTime": "อ่าน ~{n} นาที",
-    "blog.copyLink": "คัดลอกลิงก์บทความ",
-    "blog.linkCopied": "คัดลอกลิงก์บทความแล้ว",
-
     "contact.tag": "ช่องทางการติดต่อ",
     "contact.title": "พูดคุยกับผมได้เลย",
     "contact.sub": "พร้อมรับทุกคำถาม ข้อเสนอ หรือโอกาสทางงาน — ติดต่อผมได้ทุกช่องทาง",
@@ -108,7 +95,6 @@ const translations = {
     "nav.about": "About",
     "nav.skills": "Skills",
     "nav.projects": "Projects",
-    "nav.blog": "Blog",
     "nav.contact": "Contact",
 
     "hero.available": "Open to opportunities",
@@ -173,18 +159,6 @@ const translations = {
     "projects.client": "★ Client work",
     "projects.featured": "★ Featured",
     "projects.view": "Visit project",
-
-    "blog.tag": "My blog",
-    "blog.title": "Latest posts",
-    "blog.sub": "Stories, lessons and experiences I want to share — updated via CMS without touching code",
-    "blog.loading": "Loading posts…",
-    "blog.empty": "No posts yet — write the first one in the content manager (/admin/)",
-    "blog.error": "Couldn't load posts. Please refresh.",
-    "blog.read": "Read post",
-    "blog.writtenBy": "Written by",
-    "blog.readTime": "~{n} min read",
-    "blog.copyLink": "Copy article link",
-    "blog.linkCopied": "Article link copied",
 
     "contact.tag": "Contact",
     "contact.title": "Let's talk",

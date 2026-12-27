@@ -37,7 +37,6 @@
           <a href="#about" class="nav-link" data-i18n="nav.about">เกี่ยวกับผม</a>
           <a href="#skills" class="nav-link" data-i18n="nav.skills">ทักษะ</a>
           <a href="#projects" class="nav-link" data-i18n="nav.projects">ผลงาน</a>
-          <a href="#blog" class="nav-link" data-i18n="nav.blog">บล็อก</a>
           <a href="#contact" class="nav-link" data-i18n="nav.contact">ติดต่อ</a>
         </div>
         <div class="nav-actions">
@@ -562,31 +561,13 @@
       </div>
     </section>
 
-    <!-- ===== Blog ===== -->
-    <section class="section" id="blog">
-      <span class="outline-word" aria-hidden="true">BLOG</span>
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="section-label">
-            <span class="sl-slash">//</span> <span data-i18n="blog.tag">บล็อกของผม</span> <span class="section-num">[04]</span>
-          </p>
-          <h2 class="section-title" data-i18n="blog.title">บทความล่าสุด</h2>
-          <p class="section-sub" data-i18n="blog.sub">เรื่องราว บทเรียน และประสบการณ์ที่อยากแชร์ — อัปเดตผ่าน CMS โดยไม่ต้องแตะโค้ด</p>
-        </div>
-
-        <div class="blog-grid" id="blogGrid" aria-live="polite">
-          <p class="blog-status" id="blogStatus" data-i18n="blog.loading">กำลังโหลดบทความ…</p>
-        </div>
-      </div>
-    </section>
-
     <!-- ===== Contact ===== -->
     <section class="section section-alt" id="contact">
       <span class="outline-word" aria-hidden="true">CONTACT</span>
       <div class="container">
         <div class="section-head reveal">
           <p class="section-label">
-            <span class="sl-slash">//</span> <span data-i18n="contact.tag">ช่องทางการติดต่อ</span> <span class="section-num">[05]</span>
+            <span class="sl-slash">//</span> <span data-i18n="contact.tag">ช่องทางการติดต่อ</span> <span class="section-num">[04]</span>
           </p>
           <h2 class="section-title" data-i18n="contact.title">พูดคุยกับผมได้เลย</h2>
           <p class="section-sub" data-i18n="contact.sub">พร้อมรับทุกคำถาม ข้อเสนอ หรือโอกาสทางงาน — ติดต่อผมได้ทุกช่องทาง</p>
@@ -677,29 +658,9 @@
     </div>
   </footer>
 
-  <!-- ===== Blog reader (modal) ===== -->
-  <div class="reader" id="blogReader" aria-hidden="true">
-    <div class="reader-backdrop" data-reader-close></div>
-    <div class="reader-panel" role="dialog" aria-modal="true" aria-labelledby="readerTitle" aria-describedby="readerContent">
-      <div class="reader-head">
-        <div class="reader-meta" id="readerMeta"></div>
-        <div class="reader-actions">
-          <button class="icon-btn reader-share" id="readerShare" type="button" data-i18n-aria="blog.copyLink" aria-label="คัดลอกลิงก์บทความ" title="คัดลอกลิงก์บทความ">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-          </button>
-          <button class="icon-btn reader-close" id="readerClose" type="button" data-reader-close aria-label="ปิดบทความ">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-          </button>
-        </div>
-      </div>
-      <article class="reader-content" id="readerContent"></article>
-    </div>
-  </div>
-
   <!-- ===== Toast notification ===== -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
-  <script src="blog.js"></script>
 </body>
 </html>
